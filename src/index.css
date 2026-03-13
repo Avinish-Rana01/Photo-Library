@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #f9f5f0;
+    color: #3d3d3d;
+    @apply font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 {
+    color: #2c2c2c;
+    @apply font-semibold;
+  }
+}
+
+@layer components {
+  /* Cards */
+  .photo-card {
+    @apply bg-white rounded-2xl overflow-hidden
+           transition-all duration-300 ease-out hover:-translate-y-1;
+    border: 1px solid #e8f0eb;
+    box-shadow: 0 2px 12px rgba(58, 125, 68, 0.08); /* shadow-card */
+  }
+  .photo-card:hover {
+    box-shadow: 0 8px 30px rgba(58, 125, 68, 0.15); /* shadow-card-hover */
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 text-white font-medium
+           px-5 py-2.5 rounded-full transition-all duration-200
+           shadow-sm hover:shadow-md active:scale-95 text-sm;
+  }
+
+  .btn-outline {
+    @apply border border-brand-500 text-brand-500 hover:bg-brand-50
+           font-medium px-5 py-2.5 rounded-full transition-all duration-200 text-sm;
+  }
+
+  /* Tabs */
+  .tab-active {
+    @apply bg-brand-500 text-white shadow-sm;
+  }
+  .tab-inactive {
+    color: #7a8b7e; /* text-celebrare-muted */
+    @apply hover:text-brand-600 hover:bg-brand-50;
+  }
+
+  /* Search */
+  .search-input {
+    @apply w-full pl-10 pr-4 py-2.5 rounded-full bg-white text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-300 focus:border-brand-400
+           transition-all duration-200 shadow-sm;
+    border: 1px solid #e8f0eb;
+    color: #3d3d3d;
+  }
+  .search-input::placeholder {
+    color: #7a8b7e;
+  }
+
+  /* Leaf decorative divider */
+  .leaf-divider::before {
+    content: '🌿';
+    @apply mx-2;
+  }
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0ede8 25%,
+    #e8e4de 50%,
+    #f0ede8 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Custom scrollbar – green tinted */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f0f7f2; }
+::-webkit-scrollbar-thumb { background: #8ec49a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #5da671; }
